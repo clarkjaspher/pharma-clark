@@ -751,17 +751,81 @@ document.addEventListener("keydown", function(event) {
 });
 
 
-/* =====================================
- 
-===================================== */
-
-const PHARMA_LOGIN_USERNAME = "cebjayy";
-const PHARMA_LOGIN_PASSWORD = "mamitescj11";
 
 const loginForm = document.getElementById("login-form");
 const loginError = document.getElementById("login-error");
 const loginScreen = document.getElementById("login-screen");
 
+const registerSection = document.getElementById("register-section");
+const registerForm = document.getElementById("register-form");
+const registerError = document.getElementById("register-error");
+
+const loginFooter = document.getElementById("login-footer");
+const showRegisterButton = document.getElementById("show-register");
+const showLoginButton = document.getElementById("show-login");
+
+// Show the registration form
+if (showRegisterButton) {
+    showRegisterButton.addEventListener("click", function() {
+        loginForm.hidden = true;
+        loginFooter.hidden = true;
+        registerSection.hidden = false;
+    });
+}
+
+// Return to the login form
+if (showLoginButton) {
+    showLoginButton.addEventListener("click", function() {
+        registerSection.hidden = true;
+        loginForm.hidden = false;
+        loginFooter.hidden = false;
+        registerError.textContent = "";
+    });
+}
+
+// Register a new account
+if (registerForm) {
+    registerForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const username = document.getElementById("register-username").value.trim();
+        const password = document.getElementById("register-password").value;
+        const confirmPassword = document.getElementById("confirm-password").value;
+
+        if (password !== confirmPassword) {
+            registerError.textContent = "Passwords do not match.";
+            return;
+        }
+
+        const users = JSON.parse(localStorage.getItem("pharmaClarkUsers")) || [];
+
+        const existingUser = users.find(
+            user => user.username.toLowerCase() === username.toLowerCase()
+        );
+
+        if (existingUser) {
+            registerError.textContent = "This username is already registered.";
+            return;
+        }
+
+        users.push({
+            username: username,
+            password: password
+        });
+
+        localStorage.setItem("pharmaClarkUsers", JSON.stringify(users));
+
+        alert("Account created successfully! You can now log in.");
+
+        registerForm.reset();
+        registerError.textContent = "";
+        registerSection.hidden = true;
+        loginForm.hidden = false;
+        loginFooter.hidden = false;
+    });
+}
+
+// Log in using a registered account
 if (loginForm) {
     loginForm.addEventListener("submit", function(event) {
         event.preventDefault();
@@ -769,7 +833,17 @@ if (loginForm) {
         const username = document.getElementById("login-username").value.trim();
         const password = document.getElementById("login-password").value;
 
-        if (username === PHARMA_LOGIN_USERNAME && password === PHARMA_LOGIN_PASSWORD) {
+        const users = JSON.parse(localStorage.getItem("pharmaClarkUsers")) || [];
+
+        const matchedUser = users.find(
+            user =>
+                user.username.toLowerCase() === username.toLowerCase() &&
+                user.password === password
+        );
+
+        if (matchedUser) {
+            sessionStorage.setItem("pharmaClarkLoggedIn", "true");
+
             document.body.classList.add("logged-in");
             loginScreen.classList.add("login-hidden");
             loginError.textContent = "";
@@ -780,6 +854,14 @@ if (loginForm) {
         }
     });
 }
+
+// Keep the login screen hidden during the current browser session
+if (sessionStorage.getItem("pharmaClarkLoggedIn") === "true") {
+    document.body.classList.add("logged-in");
+    loginScreen.classList.add("login-hidden");
+}
+
+
 
 const togglePasswordButton = document.getElementById("toggle-password");
 if (togglePasswordButton) {
