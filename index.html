@@ -21,27 +21,85 @@
 
 <body>
 
-    <!-- LOGIN SCREEN: ADDED WITHOUT CHANGING THE EXISTING PHARMA CONTENT -->
-    <section class="login-screen" id="login-screen">
-        <div class="login-card">
-            <div class="login-logo">✚</div>
-            <span class="login-label">WELCOME TO</span>
-            <h1>PHARMA CLARK</h1>
-            <p class="login-subtitle">Your Health, Our Priority.</p>
-            <form id="login-form">
-                <label for="login-username">Username</label>
-                <input type="text" id="login-username" placeholder="Enter your username" autocomplete="username" required>
-                <label for="login-password">Password</label>
-                <div class="login-password-wrap">
-                    <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required>
-                    <button type="button" id="toggle-password" class="toggle-password">SHOW</button>
-                </div>
-                <p class="login-error" id="login-error" role="alert"></p>
-                <button type="submit" class="login-submit">LOG IN →</button>
+<!-- LOGIN SCREEN: ADDED WITHOUT CHANGING THE EXISTING PHARMA CONTENT -->
+<section class="login-screen" id="login-screen">
+    <div class="login-card">
+        <div class="login-logo">✚</div>
+        <span class="login-label">WELCOME TO</span>
+        <h1>PHARMA CLARK</h1>
+        <p class="login-subtitle">Your Health, Our Priority.</p>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form">
+            <label for="login-username">Username</label>
+            <input type="text" id="login-username" placeholder="Enter your username" autocomplete="username" required>
+
+            <label for="login-password">Password</label>
+            <div class="login-password-wrap">
+                <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required>
+                <button type="button" id="toggle-password" class="toggle-password">SHOW</button>
+            </div>
+
+            <p class="login-error" id="login-error" role="alert"></p>
+            <button type="submit" class="login-submit">LOG IN →</button>
+        </form>
+
+        <!-- REGISTRATION FORM -->
+        <div id="register-section" hidden>
+            <form id="register-form">
+                <label for="register-username">Create Username</label>
+                <input
+                    type="text"
+                    id="register-username"
+                    placeholder="Choose a username"
+                    autocomplete="username"
+                    minlength="3"
+                    required
+                >
+
+                <label for="register-password">Create Password</label>
+                <input
+                    type="password"
+                    id="register-password"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required
+                >
+
+                <label for="confirm-password">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirm-password"
+                    placeholder="Re-enter your password"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <p class="login-error" id="register-error" role="alert"></p>
+
+                <button type="submit" class="login-submit">
+                    CREATE ACCOUNT →
+                </button>
             </form>
-            <p class="login-footer">Authorized access only</p>
+
+            <p class="login-footer">
+                Already have an account?
+                <button type="button" id="show-login" class="auth-switch">
+                    Log in
+                </button>
+            </p>
         </div>
-    </section>
+
+        <!-- REGISTRATION LINK -->
+        <p class="login-footer" id="login-footer">
+            New to PHARMA CLARK?
+            <button type="button" id="show-register" class="auth-switch">
+                Create an account
+            </button>
+        </p>
+    </div>
+</section>
 
 
 
