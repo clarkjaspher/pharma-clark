@@ -861,7 +861,24 @@ if (sessionStorage.getItem("pharmaClarkLoggedIn") === "true") {
     loginScreen.classList.add("login-hidden");
 }
 
+// LOG OUT FUNCTION
+const logoutButton = document.getElementById("logout-button");
 
+if (logoutButton) {
+    logoutButton.addEventListener("click", function() {
+        sessionStorage.removeItem("pharmaClarkLoggedIn");
+
+        document.body.classList.remove("logged-in");
+        loginScreen.classList.remove("login-hidden");
+
+        loginForm.reset();
+        loginForm.hidden = false;
+        loginFooter.hidden = false;
+        registerSection.hidden = true;
+
+        alert("You have successfully logged out.");
+    });
+}
 
 const togglePasswordButton = document.getElementById("toggle-password");
 if (togglePasswordButton) {
