@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PHARMA CLARK | Your Health, Our Priority</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- PDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+    <!-- LOGIN SCREEN: ADDED WITHOUT CHANGING THE EXISTING PHARMA CONTENT -->
+    <section class="login-screen" id="login-screen">
+        <div class="login-card">
+            <div class="login-logo">✚</div>
+            <span class="login-label">WELCOME TO</span>
+            <h1>PHARMA CLARK</h1>
+            <p class="login-subtitle">Your Health, Our Priority.</p>
+            <form id="login-form">
+                <label for="login-username">Username</label>
+                <input type="text" id="login-username" placeholder="Enter your username" autocomplete="username" required>
+                <label for="login-password">Password</label>
+                <div class="login-password-wrap">
+                    <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required>
+                    <button type="button" id="toggle-password" class="toggle-password">SHOW</button>
+                </div>
+                <p class="login-error" id="login-error" role="alert"></p>
+                <button type="submit" class="login-submit">LOG IN →</button>
+            </form>
+            <p class="login-footer">Authorized access only</p>
+        </div>
+    </section>
+
+
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="top-bar">
+        <span>✦</span>
+        PHARMA CLARK | YOUR TRUSTED PARTNER IN EVERYDAY HEALTHCARE
+        <span>✦</span>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <a href="#home" class="brand-logo">
+            <div class="logo-circle">
+                <div class="logo-inner">
+                    <span>✚</span>
+                </div>
+            </div>
+
+            <div class="brand-text">
+                <h2>PHARMA CLARK</h2>
+                <p>YOUR HEALTH, OUR PRIORITY.</p>
+            </div>
+        </a>
+
+        <!-- NAVIGATION -->
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#products">Medicines</a>
+            <a href="#orders">Order Records</a>
+            <a href="#about">About Us</a>
+        </nav>
+
+        <!-- CART BUTTON -->
+        <button class="cart-button" onclick="toggleCart()">
+            <span>🛒</span> My Cart
+            (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <!-- HERO TEXT -->
+        <div class="hero-content">
+            <span class="hero-label">
+                <span class="hero-label-line"></span>
+                WELCOME TO PHARMA CLARK
+            </span>
+
+            <h1>
+                Your Health,<br>
+                <span>Our Priority.</span>
+            </h1>
+
+            <p>
+                Discover everyday healthcare essentials
+                and trusted pharmacy products at Pharma Clark.
+                Your health and wellness matter to us.
+            </p>
+
+            <a href="#products" class="shop-button">
+                EXPLORE MEDICINES <span>→</span>
+            </a>
+
+            <div class="hero-details">
+                <div>
+                    <strong>QUALITY</strong>
+                    <small>Healthcare essentials</small>
+                </div>
+
+                <div>
+                    <strong>CARE</strong>
+                    <small>Your wellness matters</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- HERO VISUAL -->
+        <div class="hero-visual">
+            <div class="hero-float">
+                <div class="hero-tilt">
+
+                    <div class="hero-glow"></div>
+
+                    <div class="hero-circle hero-circle-one"></div>
+                    <div class="hero-circle hero-circle-two"></div>
+                    <div class="hero-circle hero-circle-three"></div>
+
+                    <!-- MEDICINE IMAGE -->
+                    <div class="hero-pharmacy-icon">
+                        <img
+                            src="image/pharmacy-hero.jpg"
+                            alt="Pharmacy medicines and healthcare essentials"
+                            onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');"
+                        >
+
+                        <span class="hero-fallback-cross">✚</span>
+                    </div>
+
+                    <!-- TOP FLOATING CARD -->
+                    <div class="hero-floating-card hero-card-top">
+                        <span class="floating-icon">✦</span>
+
+                        <div>
+                            <strong>MADE WITH CARE</strong>
+                            <small>Your health comes first</small>
+                        </div>
+                    </div>
+
+                    <!-- BOTTOM FLOATING CARD -->
+                    <div class="hero-floating-card hero-card-bottom">
+                        <span class="floating-icon">✓</span>
+
+                        <div>
+                            <strong>PHARMA CLARK</strong>
+                            <small>Your healthcare companion</small>
+                        </div>
+                    </div>
+
+                    <!-- DECORATIVE STARS -->
+                    <span class="hero-star star-one">✦</span>
+                    <span class="hero-star star-two">✦</span>
+                    <span class="hero-star star-three">✧</span>
+                    <span class="hero-star star-four">✦</span>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SMALL INTRO STRIP -->
+    <section class="feature-strip">
+
+        <div class="feature-item">
+            <span>✚</span>
+            <div>
+                <strong>Healthcare Essentials</strong>
+                <small>Explore our collection</small>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <span>♡</span>
+            <div>
+                <strong>Customer Care</strong>
+                <small>Your wellness matters</small>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <span>✓</span>
+            <div>
+                <strong>Easy Ordering</strong>
+                <small>Simple shopping experience</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="products-section" id="products">
+
+        <div class="section-heading">
+            <span class="section-label">OUR COLLECTION</span>
+
+            <h2>Explore Our <span>Medicines</span></h2>
+
+            <p>
+                Browse our selection of healthcare essentials.
+                Find what you need with ease.
+            </p>
+
+            <div class="heading-decoration"></div>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="search-wrapper">
+            <span>⌕</span>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search for medicines..."
+                oninput="searchProducts()"
+            >
+        </div>
+
+        <!-- CATEGORY FILTER -->
+        <div class="category-filter">
+            <label for="categoryFilter">Shop by category:</label>
+
+            <select id="categoryFilter" onchange="filterProducts()">
+                <option value="All">All Categories</option>
+                <option value="Pain and Fever">Pain and Fever</option>
+                <option value="Allergy Relief">Allergy Relief</option>
+                <option value="Digestive Health">Digestive Health</option>
+                <option value="Cough and Cold">Cough and Cold</option>
+                <option value="Vitamins and Supplements">Vitamins and Supplements</option>
+                <option value="First Aid">First Aid</option>
+                <option value="Skin Care">Skin Care</option>
+                <option value="Personal Care">Personal Care</option>
+                <option value="Hydration">Hydration</option>
+                <option value="Throat Care">Throat Care</option>
+            </select>
+        </div>
+
+        <!-- PRODUCTS -->
+        <div class="product-container" id="product-list">
+            <!-- PRODUCTS DISPLAYED THROUGH JAVASCRIPT -->
+        </div>
+    </section>
+
+    <!-- SHOPPING CART -->
+    <section class="cart-section" id="cart-section">
+
+        <div class="cart-header">
+            <div>
+                <span class="cart-kicker">YOUR SELECTION</span>
+                <h2>🛒 Shopping Cart</h2>
+            </div>
+
+            <button onclick="toggleCart()">✕ Close</button>
+        </div>
+
+        <!-- CART ITEMS -->
+        <div id="cart-items">
+            <p class="empty-cart">
+                Your cart is empty.
+            </p>
+        </div>
+
+        <!-- PAYMENT SECTION -->
+        <div class="cart-total">
+            <h3>
+                Total Amount:
+                <span>₱<span id="total-price">0.00</span></span>
+            </h3>
+
+            <label for="payment-method">
+                Choose Payment Method:
+            </label>
+
+            <select id="payment-method">
+                <option value="">Select Payment Method</option>
+                <option value="Cash">Cash</option>
+                <option value="GCash">GCash</option>
+                <option value="Maya">Maya</option>
+            </select>
+
+            <button onclick="checkout()">
+                PROCEED TO CHECKOUT →
+            </button>
+
+            <p class="cart-note">
+                Educational demonstration checkout only.
+            </p>
+        </div>
+    </section>
+
+    <!-- ORDER CONFIRMATION -->
+    <div class="order-confirmation" id="order-confirmation">
+        <div class="success-icon">✓</div>
+
+        <span class="section-label">TRANSACTION COMPLETE</span>
+
+        <h2>ORDER ADDED SUCCESSFULLY!</h2>
+
+        <p>Your order has been saved to the order records.</p>
+        <p>Thank you for choosing Pharma Clark!</p>
+    </div>
+
+    <!-- INDIVIDUAL RECEIPT -->
+    <section class="receipt-section" id="receipt-section">
+
+        <div class="receipt" id="receipt">
+            <div class="receipt-header">
+                <div class="receipt-logo">✚</div>
+
+                <h1>PHARMA CLARK</h1>
+                <p>Your Health, Our Priority.</p>
+                <h2>ORDER RECEIPT</h2>
+                <hr>
+            </div>
+
+            <!-- RECEIPT INFORMATION -->
+            <div class="receipt-details">
+                <p>
+                    <strong>Order Number:</strong>
+                    <span id="receipt-order"></span>
+                </p>
+
+                <p>
+                    <strong>Date:</strong>
+                    <span id="receipt-date"></span>
+                </p>
+
+                <p>
+                    <strong>Payment Method:</strong>
+                    <span id="receipt-payment"></span>
+                </p>
+            </div>
+
+            <hr>
+
+            <h3>Purchased Items</h3>
+
+            <!-- RECEIPT TABLE -->
+            <table class="receipt-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody id="receipt-items"></tbody>
+            </table>
+
+            <hr>
+
+            <!-- TOTAL -->
+            <div class="receipt-total">
+                <p>
+                    <strong>TOTAL AMOUNT:</strong>
+
+                    <span>
+                        ₱<span id="receipt-total">0.00</span>
+                    </span>
+                </p>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="receipt-footer">
+                <h3>Thank you for choosing Pharma Clark!</h3>
+
+                <p>Please keep this receipt for your records.</p>
+
+                <p class="receipt-note">
+                    SAMPLE TRANSACTION – EDUCATIONAL USE ONLY.
+                    No actual medicine sale or payment was processed.
+                </p>
+            </div>
+        </div>
+
+        <div class="receipt-actions">
+            <button onclick="printReceipt()" class="print-button">
+                🖨 PRINT RECEIPT
+            </button>
+
+            <button onclick="closeReceipt()" class="close-receipt">
+                RETURN TO PRODUCTS
+            </button>
+        </div>
+    </section>
+
+    <!-- ORDER RECORDS -->
+    <section class="orders-section" id="orders">
+
+        <div class="orders-heading">
+            <div>
+                <span class="section-label">TRANSACTION HISTORY</span>
+
+                <h2>Order <span>Records</span></h2>
+
+                <p class="subtitle">
+                    View all saved transactions in one place.
+                </p>
+            </div>
+
+            <button
+                class="pdf-button"
+                onclick="downloadOrderRecordsPDF()"
+            >
+                📄 DOWNLOAD ALL ORDERS PDF
+            </button>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="order-summary">
+
+            <div class="summary-card">
+                <span class="summary-icon">▤</span>
+                <p>Total Orders</p>
+                <h3 id="total-orders">0</h3>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-icon">₱</span>
+                <p>Total Sales</p>
+                <h3>₱<span id="total-sales">0.00</span></h3>
+            </div>
+        </div>
+
+        <!-- ORDER HISTORY -->
+        <div class="order-table-container">
+            <table class="order-table">
+                <thead>
+                    <tr>
+                        <th>Order Number</th>
+                        <th>Date</th>
+                        <th>Items</th>
+                        <th>Payment</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+
+                <tbody id="order-history">
+                    <tr>
+                        <td colspan="5" class="no-orders">
+                            No orders recorded yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="records-note">
+            Records are saved in this browser.
+            Download your PDF regularly as a backup.
+        </p>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+        <div class="about-symbol">✚</div>
+
+        <span class="section-label">GET TO KNOW US</span>
+
+        <h2>About <span>Pharma Clark</span></h2>
+
+        <p>
+            Pharma Clark is a sample online pharmacy website
+            designed to provide a convenient way to explore
+            everyday healthcare essentials and medicine products.
+
+            Our goal is to make browsing healthcare products
+            simple, accessible, and user-friendly.
+        </p>
+
+        <div class="about-line"></div>
+
+        <strong>YOUR HEALTH. OUR PRIORITY.</strong>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">✚ PHARMA CLARK</div>
+
+        <p>Your Health, Our Priority.</p>
+
+        <div class="footer-divider"></div>
+
+        <p>© 2026 Pharma Clark. All Rights Reserved.</p>
+
+        <p class="footer-note">
+            Educational demonstration website only.
+            No actual medicine sales or online payments are available.
+        </p>
+    </footer>
+
+    <!-- MEDICINE INFORMATION POPUP -->
+    <div class="medicine-modal" id="medicine-modal" aria-hidden="true">
+        <div class="medicine-modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+
+            <button
+                class="medicine-modal-close"
+                type="button"
+                onclick="closeMedicineInfo()"
+                aria-label="Close"
+            >×</button>
+
+            <span class="section-label">PHARMA CLARK • PRODUCT GUIDE</span>
+
+            <div class="medicine-modal-content">
+                <img id="modal-image" src="" alt="Medicine product">
+
+                <div>
+                    <span id="modal-category" class="modal-category"></span>
+
+                    <h2 id="modal-name"></h2>
+
+                    <h4>WHAT IS IT USED FOR?</h4>
+                    <p id="modal-uses"></p>
+
+                    <h4>IMPORTANT INFORMATION</h4>
+                    <p id="modal-reminder"></p>
+
+                    <p class="modal-disclaimer">
+                        General product information only. This is not a diagnosis
+                        or a recommendation to take medicine. Read the label and
+                        ask a pharmacist or healthcare professional before use.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
