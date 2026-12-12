@@ -2867,8 +2867,7 @@ footer > p {
    PHARMA CLARK LOGIN SCREEN
    Added styles; existing styles remain unchanged.
 ===================================== */
-body:not(.logged-in) { overflow: hidden; }
-body:not(.logged-in) > *:not(#login-screen) { display: none !important; }
+
 
 .login-screen {
     position: fixed; inset: 0; z-index: 10000; display: flex;
@@ -2917,3 +2916,190 @@ body:not(.logged-in) > *:not(#login-screen) { display: none !important; }
 .login-hidden { display: none !important; }
 @keyframes loginCardIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @media (max-width: 480px) { .login-card { padding: 34px 24px 27px; } .login-card h1 { font-size: 23px; } }
+
+/* LOGIN POPUP FORMAT */
+
+.login-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+    overflow-y: auto;
+}
+
+.login-screen.show {
+    display: flex;
+}
+
+.login-card {
+    position: relative;
+    margin: auto;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close-login {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    border: none;
+    background: none;
+    font-size: 28px;
+    color: #8f1018;
+    cursor: pointer;
+}
+
+.close-login:hover {
+    color: #c92530;
+}
+
+/* LOGIN AND LOGOUT BUTTON VISIBILITY */
+
+body:not(.logged-in) #logout-button {
+    display: none;
+}
+
+body.logged-in #open-login {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .login-card {
+        padding: 35px 22px 25px;
+    }
+}
+
+
+/* LOGIN POPUP BEHAVIOR */
+
+body {
+    overflow: auto;
+}
+
+.login-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.login-screen.show {
+    display: flex;
+}
+
+/* LOGIN AND LOGOUT BUTTONS */
+
+body:not(.logged-in) #logout-button {
+    display: none;
+}
+
+body.logged-in #logout-button {
+    display: inline-block;
+}
+
+body.logged-in #open-login {
+    display: none;
+}
+
+body:not(.logged-in) #open-login {
+    display: inline-block;
+}
+
+
+/* =====================================
+   PHARMA CLARK FUNCTIONALITY IMPROVEMENTS
+===================================== */
+
+/* Proper handling of hidden elements */
+
+[hidden] {
+    display: none !important;
+}
+
+/* Better login popup positioning */
+
+.login-screen {
+    box-sizing: border-box;
+}
+
+.login-card {
+    box-sizing: border-box;
+}
+
+/* Prevent background scrolling when popup is open */
+
+.login-screen.show {
+    overflow-y: auto;
+}
+
+/* Better medicine information popup */
+
+.medicine-modal {
+    overflow-y: auto;
+}
+
+/* Better cart item layout */
+
+.cart-item {
+    gap: 15px;
+    align-items: center;
+}
+
+/* Better button interaction */
+
+button {
+    transition: all 0.25s ease;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Better mobile order history */
+
+@media (max-width: 768px) {
+
+    .order-table-container {
+        overflow-x: auto;
+    }
+
+    .order-table {
+        min-width: 600px;
+    }
+
+    .orders-heading {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .pdf-button {
+        max-width: 100%;
+    }
+
+}
+
+/* Better mobile login form */
+
+@media (max-width: 480px) {
+
+    .login-screen {
+        padding: 12px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-height: 92vh;
+        overflow-y: auto;
+    }
+
+}
