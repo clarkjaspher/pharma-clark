@@ -368,42 +368,83 @@ loadInventory();
 
 
 /* =====================================
-   CART AND ORDER STORAGE
+   CART AND CUSTOMER ORDER STORAGE
 ===================================== */
 
 let cart = [];
+
 let currentOrder = null;
 
-const STORAGE_KEY = "pharmaClarkOrderRecords";
+// Get the currently logged-in customer
+function getCurrentUsername() {
 
+    return sessionStorage.getItem(
+        "pharmaClarkUsername"
+    );
+}
+
+// Generate a separate storage key for each customer
+function getOrderStorageKey() {
+
+    const username = getCurrentUsername();
+
+    if (!username) return null;
+
+    return "pharmaClarkOrders_" +
+        encodeURIComponent(username.toLowerCase());
+}
+
+// Load customer orders
 function loadOrderRecords() {
+
     try {
-        const savedRecords = localStorage.getItem(STORAGE_KEY);
+
+        const storageKey = getOrderStorageKey();
+
+        if (!storageKey) return [];
+
+        const savedRecords =
+            localStorage.getItem(storageKey);
 
         if (!savedRecords) return [];
 
         const records = JSON.parse(savedRecords);
 
         return Array.isArray(records) ? records : [];
+
     } catch (error) {
-        console.error("Unable to load order records:", error);
+
+        console.error("Unable to load orders:", error);
+
         return [];
     }
 }
 
-/* Load previous order records instead of deleting them */
+// Load the current customer's records
 let orderRecords = loadOrderRecords();
 
+// Save customer orders
 function saveOrderRecords() {
+
     try {
+
+        const storageKey = getOrderStorageKey();
+
+        if (!storageKey) {
+            alert("Please log in before saving an order.");
+            return false;
+        }
+
         localStorage.setItem(
-            STORAGE_KEY,
+            storageKey,
             JSON.stringify(orderRecords)
         );
 
         return true;
+
     } catch (error) {
-        console.error("Unable to save order records:", error);
+
+        console.error("Unable to save orders:", error);
 
         alert(
             "Your order could not be saved. " +
@@ -493,6 +534,7 @@ function displayProducts(productList) {
 ===================================== */
 
 function addToCart(productId) {
+    if (!requireLogin()) return;
     const product = products.find(
         item => item.id === productId
     );
@@ -651,6 +693,7 @@ function removeFromCart(productId) {
 ===================================== */
 
 function toggleCart() {
+    if (!requireLogin()) return;
     const cartSection = document.getElementById("cart-section");
 
     if (cartSection.style.display === "flex") {
@@ -701,6 +744,7 @@ function filterProducts() {
 ===================================== */
 
 function showMedicineInfo(productId) {
+
     const product = products.find(
         item => item.id === productId
     );
@@ -752,9 +796,38 @@ document.addEventListener("keydown", function(event) {
 
 
 
+
 const loginForm = document.getElementById("login-form");
 const loginError = document.getElementById("login-error");
 const loginScreen = document.getElementById("login-screen");
+
+// CHECK IF USER IS LOGGED IN
+function isUserLoggedIn() {
+    return (
+        sessionStorage.getItem("pharmaClarkLoggedIn") === "true" &&
+        Boolean(sessionStorage.getItem("pharmaClarkUsername"))
+    );
+}
+
+// REQUIRE LOGIN
+function requireLogin() {
+
+    const loggedIn =
+        sessionStorage.getItem("pharmaClarkLoggedIn") === "true";
+
+    const username =
+        sessionStorage.getItem("pharmaClarkUsername");
+
+    if (!loggedIn || !username) {
+
+        loginScreen.classList.remove("login-hidden");
+        loginScreen.classList.add("show");
+
+        return false;
+    }
+
+    return true;
+}
 
 const registerSection = document.getElementById("register-section");
 const registerForm = document.getElementById("register-form");
@@ -783,102 +856,321 @@ if (showLoginButton) {
     });
 }
 
-// Register a new account
+/* =====================================
+   SAFE ACCOUNT STORAGE
+===================================== */
+
+function getRegisteredUsers() {
+    try {
+        const savedUsers = localStorage.getItem("pharmaClarkUsers");
+
+        if (!savedUsers) return [];
+
+        const users = JSON.parse(savedUsers);
+
+        return Array.isArray(users) ? users : [];
+
+    } catch (error) {
+        console.error("Unable to read accounts:", error);
+        return [];
+    }
+}
+
+function saveRegisteredUsers(users) {
+    try {
+        localStorage.setItem(
+            "pharmaClarkUsers",
+            JSON.stringify(users)
+        );
+
+        return true;
+
+    } catch (error) {
+        console.error("Unable to save accounts:", error);
+
+        alert("Unable to create account. Check your browser storage.");
+        return false;
+    }
+}
+
+// REGISTER A NEW ACCOUNT
+
 if (registerForm) {
+
     registerForm.addEventListener("submit", function(event) {
+
         event.preventDefault();
 
-        const username = document.getElementById("register-username").value.trim();
-        const password = document.getElementById("register-password").value;
-        const confirmPassword = document.getElementById("confirm-password").value;
+        const username = document
+            .getElementById("register-username")
+            .value.trim();
 
-        if (password !== confirmPassword) {
-            registerError.textContent = "Passwords do not match.";
+        const password = document
+            .getElementById("register-password")
+            .value;
+
+        const confirmPassword = document
+            .getElementById("confirm-password")
+            .value;
+
+        registerError.textContent = "";
+
+        // Validate username
+        if (username.length < 3) {
+            registerError.textContent =
+                "Username must contain at least 3 characters.";
             return;
         }
 
-        const users = JSON.parse(localStorage.getItem("pharmaClarkUsers")) || [];
+        // Validate password
+        if (password.length < 6) {
+            registerError.textContent =
+                "Password must contain at least 6 characters.";
+            return;
+        }
 
-        const existingUser = users.find(
-            user => user.username.toLowerCase() === username.toLowerCase()
+        // Confirm password
+        if (password !== confirmPassword) {
+            registerError.textContent =
+                "Passwords do not match.";
+            return;
+        }
+
+        const users = getRegisteredUsers();
+
+        // Check duplicate username
+        const existingUser = users.find(user =>
+            user.username.toLowerCase() === username.toLowerCase()
         );
 
         if (existingUser) {
-            registerError.textContent = "This username is already registered.";
+            registerError.textContent =
+                "This username is already registered.";
             return;
         }
 
+        // Create account
         users.push({
             username: username,
-            password: password
+            password: password,
+            createdAt: new Date().toISOString()
         });
 
-        localStorage.setItem("pharmaClarkUsers", JSON.stringify(users));
+        if (!saveRegisteredUsers(users)) return;
 
         alert("Account created successfully! You can now log in.");
 
         registerForm.reset();
-        registerError.textContent = "";
+
         registerSection.hidden = true;
         loginForm.hidden = false;
         loginFooter.hidden = false;
+
     });
 }
 
-// Log in using a registered account
+// OPEN LOGIN POPUP
+const openLoginButton = document.getElementById("open-login");
+const closeLoginButton = document.getElementById("close-login");
+
+if (openLoginButton) {
+    openLoginButton.addEventListener("click", function() {
+        loginScreen.classList.add("show");
+    });
+}
+
+// CLOSE LOGIN POPUP
+if (closeLoginButton) {
+    closeLoginButton.addEventListener("click", function() {
+        loginScreen.classList.remove("show");
+    });
+}
+
+// CLOSE WHEN CLICKING OUTSIDE THE LOGIN CARD
+loginScreen.addEventListener("click", function(event) {
+    if (event.target === loginScreen) {
+        loginScreen.classList.remove("show");
+    }
+});
+
+// LOG IN USING A REGISTERED ACCOUNT
+// LOG IN USING A REGISTERED ACCOUNT
+
 if (loginForm) {
+
     loginForm.addEventListener("submit", function(event) {
+
         event.preventDefault();
 
-        const username = document.getElementById("login-username").value.trim();
-        const password = document.getElementById("login-password").value;
+        const username = document
+            .getElementById("login-username")
+            .value.trim();
 
-        const users = JSON.parse(localStorage.getItem("pharmaClarkUsers")) || [];
+        const password = document
+            .getElementById("login-password")
+            .value;
 
-        const matchedUser = users.find(
-            user =>
-                user.username.toLowerCase() === username.toLowerCase() &&
-                user.password === password
+        const users = getRegisteredUsers();
+
+        const matchedUser = users.find(user =>
+            user.username.toLowerCase() === username.toLowerCase() &&
+            user.password === password
         );
 
         if (matchedUser) {
-            sessionStorage.setItem("pharmaClarkLoggedIn", "true");
+
+            // Save current login session
+            sessionStorage.setItem(
+                "pharmaClarkLoggedIn",
+                "true"
+            );
+
+            sessionStorage.setItem(
+                "pharmaClarkUsername",
+                matchedUser.username
+            );
 
             document.body.classList.add("logged-in");
+
+            loginScreen.classList.remove("show");
             loginScreen.classList.add("login-hidden");
+
             loginError.textContent = "";
+
+            loginForm.reset();
+
+            // Load this customer's order history
+            orderRecords = loadOrderRecords();
+
+            renderOrderRecords();
+
+            alert(
+                "Welcome to PHARMA CLARK, " +
+                matchedUser.username + "!"
+            );
+
         } else {
-            loginError.textContent = "Incorrect username or password. Please try again.";
+
+            loginError.textContent =
+                "Incorrect username or password. Please try again.";
+
             document.getElementById("login-password").value = "";
+
             document.getElementById("login-password").focus();
+
         }
+
     });
+
 }
 
-// Keep the login screen hidden during the current browser session
-if (sessionStorage.getItem("pharmaClarkLoggedIn") === "true") {
+/* =====================================
+   RESTORE LOGIN SESSION
+===================================== */
+
+if (isUserLoggedIn()) {
+
     document.body.classList.add("logged-in");
+
     loginScreen.classList.add("login-hidden");
+
+    orderRecords = loadOrderRecords();
+
+} else {
+
+    sessionStorage.removeItem("pharmaClarkLoggedIn");
+
+    sessionStorage.removeItem("pharmaClarkUsername");
+
+    document.body.classList.remove("logged-in");
+
+    loginScreen.classList.remove("login-hidden");
+
+    orderRecords = [];
+
 }
 
-// LOG OUT FUNCTION
-const logoutButton = document.getElementById("logout-button");
+
+/* =====================================
+   LOG OUT FUNCTION
+===================================== */
+
+const logoutButton =
+    document.getElementById("logout-button");
 
 if (logoutButton) {
-    logoutButton.addEventListener("click", function() {
-        sessionStorage.removeItem("pharmaClarkLoggedIn");
 
+    logoutButton.addEventListener("click", function() {
+
+        const confirmed = confirm(
+            "Are you sure you want to log out?"
+        );
+
+        if (!confirmed) return;
+
+        // Clear login information
+        sessionStorage.removeItem(
+            "pharmaClarkLoggedIn"
+        );
+
+        sessionStorage.removeItem(
+            "pharmaClarkUsername"
+        );
+
+        // Clear current cart
+        cart = [];
+
+        updateCart();
+
+        // Reset customer order history in memory
+        orderRecords = [];
+
+        renderOrderRecords();
+
+        // Reset login appearance
         document.body.classList.remove("logged-in");
+
+        loginScreen.classList.remove("show");
         loginScreen.classList.remove("login-hidden");
 
+        // Reset forms
         loginForm.reset();
+
+        registerForm.reset();
+
         loginForm.hidden = false;
+
         loginFooter.hidden = false;
+
         registerSection.hidden = true;
 
+        loginError.textContent = "";
+
+        registerError.textContent = "";
+
+        // Close medicine information
+        closeMedicineInfo();
+
+        // Close cart
+        const cartSection =
+            document.getElementById("cart-section");
+
+        if (cartSection) {
+            cartSection.style.display = "none";
+        }
+
+        // Close receipt
+        closeReceipt();
+
+        // Reset payment selection
+        document.getElementById("payment-method").value = "";
+
         alert("You have successfully logged out.");
+
     });
+
 }
+
 
 const togglePasswordButton = document.getElementById("toggle-password");
 if (togglePasswordButton) {
@@ -922,6 +1214,7 @@ function createOrderNumber() {
 }
 
 function checkout() {
+    if (!requireLogin()) return;
 
     if (!cart || cart.length === 0) {
         alert("Your shopping cart is empty.");
@@ -984,12 +1277,20 @@ function checkout() {
     }));
 
     const order = {
-        orderNumber: createOrderNumber(),
-        date: new Date().toLocaleString(),
-        paymentMethod: paymentMethod,
-        items: orderItems,
-        total: total
-    };
+
+    orderNumber: createOrderNumber(),
+
+    customer: getCurrentUsername(),
+
+    date: new Date().toLocaleString(),
+
+    paymentMethod: paymentMethod,
+
+    items: orderItems,
+
+    total: total
+
+};
 
     orderRecords.unshift(order);
 
@@ -1169,6 +1470,29 @@ function closeReceipt() {
 
 function renderOrderRecords() {
 
+    if (!isUserLoggedIn()) {
+
+        const historyBody =
+            document.getElementById("order-history");
+
+        if (historyBody) {
+            historyBody.innerHTML = `
+                <tr>
+                    <td colspan="5" class="no-orders">
+                        Please log in to view your order history.
+                    </td>
+                </tr>
+            `;
+        }
+
+        document.getElementById("total-orders").textContent = "0";
+
+        document.getElementById("total-sales").textContent = "0.00";
+
+        return;
+    }
+
+
     const historyBody =
         document.getElementById("order-history");
 
@@ -1252,11 +1576,10 @@ function renderOrderRecords() {
     });
 }
 
-/* =====================================
-   DOWNLOAD ORDER RECORDS AS PDF
-===================================== */
 
 function downloadOrderRecordsPDF() {
+
+    if (!requireLogin()) return;
 
     if (!orderRecords || orderRecords.length === 0) {
         alert("There are no order records to download yet.");
@@ -1264,31 +1587,73 @@ function downloadOrderRecordsPDF() {
     }
 
     if (!window.jspdf || !window.jspdf.jsPDF) {
-        alert("PDF library could not be loaded. Please refresh the page.");
+        alert("PDF library could not be loaded.");
         return;
     }
 
     const { jsPDF } = window.jspdf;
+
     const pdf = new jsPDF();
+
+    const pageHeight =
+        pdf.internal.pageSize.getHeight();
+
+    const pageWidth =
+        pdf.internal.pageSize.getWidth();
+
+    const margin = 14;
 
     let y = 20;
 
-    pdf.setFontSize(18);
-    pdf.setFont("helvetica", "bold");
-    pdf.text("PHARMA CLARK", 14, y);
+    // Automatically wrap text and add pages
+    function writeText(text, x, fontSize = 9, bold = false) {
 
-    y += 8;
+        pdf.setFont(
+            "helvetica",
+            bold ? "bold" : "normal"
+        );
 
-    pdf.setFontSize(10);
-    pdf.setFont("helvetica", "normal");
-    pdf.text("ORDER RECORDS", 14, y);
+        pdf.setFontSize(fontSize);
 
-    y += 10;
+        const lines = pdf.splitTextToSize(
+            String(text),
+            pageWidth - x - margin
+        );
 
-    pdf.text(
-        `Total Orders: ${orderRecords.length}`,
-        14,
-        y
+        lines.forEach(line => {
+
+            if (y > pageHeight - 18) {
+                pdf.addPage();
+                y = 20;
+            }
+
+            pdf.text(line, x, y);
+
+            y += fontSize * 0.45 + 2;
+
+        });
+
+    }
+
+    // DOCUMENT HEADER
+    writeText("PHARMA CLARK", margin, 18, true);
+
+    y += 3;
+
+    writeText("CUSTOMER ORDER RECORDS", margin, 11);
+
+    y += 3;
+
+    writeText(
+        "Customer: " + getCurrentUsername(),
+        margin,
+        10
+    );
+
+    writeText(
+        "Total Orders: " + orderRecords.length,
+        margin,
+        10
     );
 
     const totalSales = orderRecords.reduce(
@@ -1296,82 +1661,86 @@ function downloadOrderRecordsPDF() {
         0
     );
 
-    y += 6;
-
-    pdf.text(
-        `Total Sales: PHP ${formatCurrency(totalSales)}`,
-        14,
-        y
+    writeText(
+        "Total Sales: PHP " + formatCurrency(totalSales),
+        margin,
+        10,
+        true
     );
 
-    y += 12;
+    y += 8;
 
+    // ORDER DETAILS
     orderRecords.forEach((order, index) => {
 
-        if (y > 250) {
-            pdf.addPage();
-            y = 20;
-        }
-
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(11);
-
-        pdf.text(
-            `${index + 1}. ${order.orderNumber}`,
-            14,
-            y
+        writeText(
+            (index + 1) + ". " + order.orderNumber,
+            margin,
+            12,
+            true
         );
 
-        y += 7;
-
-        pdf.setFont("helvetica", "normal");
-        pdf.setFontSize(9);
-
-        pdf.text(`Date: ${order.date}`, 18, y);
-        y += 6;
-
-        pdf.text(
-            `Payment: ${order.paymentMethod}`,
-            18,
-            y
+        writeText(
+            "Date: " + order.date,
+            margin + 4
         );
 
-        y += 7;
+        writeText(
+            "Payment: " + order.paymentMethod,
+            margin + 4
+        );
+
+        y += 2;
 
         (order.items || []).forEach(item => {
-
-            if (y > 270) {
-                pdf.addPage();
-                y = 20;
-            }
 
             const subtotal = Number(
                 item.subtotal ??
                 (item.price * item.quantity)
             );
 
-            pdf.text(
-                `${item.name} x ${item.quantity} - PHP ${formatCurrency(subtotal)}`,
-                18,
-                y
+            writeText(
+                item.name +
+                " x " + item.quantity +
+                " | PHP " + formatCurrency(subtotal),
+                margin + 8,
+                9
             );
 
-            y += 6;
         });
 
-        pdf.setFont("helvetica", "bold");
+        y += 2;
 
-        pdf.text(
-            `Total: PHP ${formatCurrency(order.total)}`,
-            18,
-            y
+        writeText(
+            "Order Total: PHP " +
+            formatCurrency(order.total),
+            margin + 4,
+            10,
+            true
         );
 
-        y += 12;
+        y += 8;
+
     });
 
-    pdf.save("pharma-clark-order-records.pdf");
+    // FOOTER
+    if (y > pageHeight - 20) {
+        pdf.addPage();
+        y = 20;
+    }
+
+    writeText(
+        "PHARMA CLARK - Educational Demonstration Only",
+        margin,
+        8
+    );
+
+    pdf.save(
+        "pharma-clark-order-records.pdf"
+    );
+
 }
+
 
 
 /* =====================================
